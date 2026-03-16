@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:classpath:application-private.yml
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.koarabic
+
+logging:
+  level:
+    root: info
+    com.koarabic: debug
