@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.koarabic.word.mapper.WordMapper">
+
+    <resultMap id="wordMap" type="com.koarabic.word.model.vo.WordVO">
+        <id property="wordId" column="WORD_ID"/>
+        <result property="wordKo" column="WORD_KO"/>
+        <result property="wordAr" column="WORD_AR"/>
+        <result property="difficulty" column="DIFFICULTY"/>
+    </resultMap>
+
+    <select id="selectRandomWord" resultMap="wordMap">
+        SELECT WORD_ID, WORD_KO, WORD_AR, DIFFICULTY
+        FROM (
+            SELECT WORD_ID, WORD_KO, WORD_AR, DIFFICULTY
+            FROM TB_WORD
+            WHERE IS_ACTIVE = 'Y'
+            ORDER BY DBMS_RANDOM.VALUE
+        )
+        WHERE ROWNUM = 1
+    </select>
+
+    <select id="selectWrongChoices" resultType="string">
+        SELECT WORD_KO
+        FROM (
+            SELECT WORD_KO
+            FROM TB_WORD
+            WHERE IS_ACTIVE = 'Y'
+              AND WORD_ID != #{wordId}
+            ORDER BY DBMS_RANDOM.VALUE
+        )
+        WHERE ROWNUM &lt;= 3
+    </select>
+
+</mapper>
